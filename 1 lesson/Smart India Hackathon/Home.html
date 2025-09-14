@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5501/app1.html? -->
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <title>Home</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            text-align: center;
+            margin-top: 50px;
+        }
+        input[type="text"] {
+            border: 2px solid #000;
+            padding: 8px;
+            width: 300px;
+        }
+        select {
+            padding: 6px;
+            margin-top: 10px;
+        }
+        iframe {
+            margin-top: 20px;
+            width: 600px;
+            height: 400px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body style="background-color: burlywood;" "="">
+    <div class="container">
+        <h1>Welcome</h1>
+        <form>
+            <label for="report">Report your problem</label><br>
+            <input type="text" id="report" placeholder="Report"><br><br><br>
+
+            <label for="viewerSelect">More Options</label><br>
+            <select id="viewerSelect" onchange="document.getElementById(&#39;viewer&#39;).src = this.value">
+                <option>Select option</option>
+                <option value=".html">Generate Timetable</option>
+                <option value=".html">Community of Doctors</option>
+                
+                <option value=".html">Department Professionals</option>
+                <option value=".html">Call Doctors</option>
+                <option value=".html">Call Professionals</option>
+                <option value=".html">Message Professionals </option>
+            </select><br><br>
+
+            <iframe id="viewer" src="./Home_files/saved_resource.html"></iframe>
+        </form>
+    </div>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
